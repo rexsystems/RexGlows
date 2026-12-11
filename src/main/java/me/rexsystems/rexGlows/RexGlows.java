@@ -15,9 +15,12 @@ import me.rexsystems.rexGlows.hook.TabBridge;
 import me.rexsystems.rexGlows.menu.MenuListener;
 import me.rexsystems.rexGlows.util.SchedulerUtils;
 import org.bukkit.command.PluginCommand;
+import org.bstats.bukkit.Metrics;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class RexGlows extends JavaPlugin {
+
+    private static final int BSTATS_PLUGIN_ID = 36005;
 
     private ConfigManager configManager;
     private GlowManager glows;
@@ -52,6 +55,7 @@ public final class RexGlows extends JavaPlugin {
         // Players already online after a reload.
         getServer().getOnlinePlayers().forEach(player ->
                 SchedulerUtils.runForPlayer(this, player, () -> glows.load(player)));
+        new Metrics(this, BSTATS_PLUGIN_ID);
         getLogger().info("RexGlows enabled.");
     }
 
