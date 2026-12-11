@@ -1,0 +1,163 @@
+config-version: 1
+
+settings:
+  # Give a player their glow back when they join.
+  restore-on-join: true
+  # On join, drop a saved color the player no longer has permission for.
+  recheck-permission-on-join: true
+  # No glow in these worlds. The saved color comes back when the player leaves.
+  disabled-worlds: []
+  # Ticks between rainbow steps. 20 ticks = 1 second.
+  rainbow-interval-ticks: 10
+  rainbow-colors: [red, gold, yellow, green, aqua, blue, light_purple]
+
+# The glow color is the color of the player's scoreboard team.
+# TAB owns those teams when its nametag feature is on, so RexGlows works through TAB.
+tab:
+  # auto        - use TAB's API when TAB is installed with nametags on, otherwise RexGlows' own teams
+  # api         - same as auto, kept for clarity
+  # placeholder - leave TAB alone. Put %rexglows_color_code% at the very end of tagprefix in TAB's groups.yml
+  # off         - never use TAB, always RexGlows' own teams
+  mode: auto
+  # Also color the player's name in the tab list with the glow color.
+  color-tablist-name: true
+
+gui:
+  rows: 4
+  title: "<dark_gray>Glow colors"
+  filler: BLACK_STAINED_GLASS_PANE
+  selected-lore:
+    - ""
+    - "<green>Selected"
+  available-lore:
+    - ""
+    - "<gray>Click to glow <white>{color}"
+  locked-lore:
+    - ""
+    - "<red>Locked"
+  rainbow:
+    enabled: true
+    slot: 30
+    material: NETHER_STAR
+    name: "<red>R<gold>a<yellow>i<green>n<aqua>b<blue>o<light_purple>w"
+  off:
+    slot: 32
+    material: BARRIER
+    name: "<red>Turn glow off"
+    lore:
+      - "<gray>Your saved color is removed."
+
+# Every color Minecraft can show as a glow. Set enabled: false to hide one.
+colors:
+  black:
+    enabled: true
+    name: "<black>Black"
+    material: BLACK_WOOL
+    slot: 1
+  dark_blue:
+    enabled: true
+    name: "<dark_blue>Dark Blue"
+    material: BLUE_WOOL
+    slot: 2
+  dark_green:
+    enabled: true
+    name: "<dark_green>Dark Green"
+    material: GREEN_WOOL
+    slot: 3
+  dark_aqua:
+    enabled: true
+    name: "<dark_aqua>Dark Aqua"
+    material: CYAN_WOOL
+    slot: 4
+  dark_red:
+    enabled: true
+    name: "<dark_red>Dark Red"
+    material: RED_WOOL
+    slot: 5
+  dark_purple:
+    enabled: true
+    name: "<dark_purple>Dark Purple"
+    material: PURPLE_WOOL
+    slot: 6
+  gold:
+    enabled: true
+    name: "<gold>Gold"
+    material: ORANGE_WOOL
+    slot: 7
+  gray:
+    enabled: true
+    name: "<gray>Gray"
+    material: LIGHT_GRAY_WOOL
+    slot: 10
+  dark_gray:
+    enabled: true
+    name: "<dark_gray>Dark Gray"
+    material: GRAY_WOOL
+    slot: 11
+  blue:
+    enabled: true
+    name: "<blue>Blue"
+    material: BLUE_CONCRETE
+    slot: 12
+  green:
+    enabled: true
+    name: "<green>Green"
+    material: LIME_WOOL
+    slot: 13
+  aqua:
+    enabled: true
+    name: "<aqua>Aqua"
+    material: LIGHT_BLUE_WOOL
+    slot: 14
+  red:
+    enabled: true
+    name: "<red>Red"
+    material: RED_CONCRETE
+    slot: 15
+  light_purple:
+    enabled: true
+    name: "<light_purple>Light Purple"
+    material: MAGENTA_WOOL
+    slot: 16
+  yellow:
+    enabled: true
+    name: "<yellow>Yellow"
+    material: YELLOW_WOOL
+    slot: 21
+  white:
+    enabled: true
+    name: "<white>White"
+    material: WHITE_WOOL
+    slot: 23
+
+messages:
+  prefix: "<gray>[<aqua>Glow</aqua>]</gray> "
+  help-header: "<prefix><white>RexGlows"
+  help:
+    - "<gray>/glow <dark_gray>- <gray>open the color menu"
+    - "<gray>/glow <color> <dark_gray>- <gray>glow in a color"
+    - "<gray>/glow rainbow <dark_gray>- <gray>cycle through colors"
+    - "<gray>/glow off <dark_gray>- <gray>stop glowing"
+    - "<gray>/glow list <dark_gray>- <gray>colors you can use"
+    - "<gray>/glow set <player> <color|rainbow|off> <dark_gray>- <gray>set someone else's glow"
+    - "<gray>/glow reload <dark_gray>- <gray>reload the config"
+  no-permission: "<prefix><red>You do not have permission."
+  players-only: "<prefix><red>Only a player can do that."
+  reload: "<prefix><green>RexGlows reloaded."
+  unknown-color: "<prefix><gray>Unknown color <white>{input}<gray>. Try <white>/glow list<gray>."
+  color-disabled: "<prefix><gray>That color is turned off on this server."
+  color-locked: "<prefix><red>You do not have the {color} <red>glow."
+  enabled: "<prefix><gray>You now glow {color}<gray>."
+  disabled: "<prefix><gray>Your glow is off."
+  already-off: "<prefix><gray>You are not glowing."
+  disabled-world: "<prefix><gray>Glow is turned off in this world. Your color is saved."
+  list: "<prefix><gray>Your colors: {colors}"
+  list-none: "<prefix><gray>You have no glow colors yet."
+  list-separator: "<dark_gray>, "
+  player-not-found: "<prefix><gray>No online player named <white>{input}<gray>."
+  set-usage: "<prefix><gray>Use <white>/glow set <player> <color|rainbow|off><gray>."
+  set-other: "<prefix><gray>{player} now glows {color}<gray>."
+  set-other-off: "<prefix><gray>Turned off the glow of <white>{player}<gray>."
+  set-by-admin: "<prefix><gray>Your glow was set to {color}<gray>."
+  set-off-by-admin: "<prefix><gray>Your glow was turned off."
+  rainbow-name: "<red>r<gold>a<yellow>i<green>n<aqua>b<blue>o<light_purple>w"

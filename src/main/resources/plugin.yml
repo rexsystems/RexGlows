@@ -1,0 +1,58 @@
+name: RexGlows
+version: '${project.version}'
+main: me.rexsystems.rexGlows.RexGlows
+api-version: '1.21'
+folia-supported: true
+authors: [RexSystems]
+description: Colored player glow with TAB integration
+website: https://rexsystems.me
+softdepend: [TAB, PlaceholderAPI]
+
+commands:
+  glow:
+    description: Pick a glow color
+    aliases: [rexglows, glows]
+    usage: /glow [color|rainbow|off|list|set|reload]
+
+permissions:
+  rexglows.*:
+    description: Everything in RexGlows
+    default: op
+    children:
+      rexglows.use: true
+      rexglows.color.*: true
+      rexglows.rainbow: true
+      rexglows.admin: true
+      rexglows.reload: true
+  rexglows.use:
+    description: Open the menu and use /glow
+    default: true
+  rexglows.color.*:
+    description: Every glow color
+    default: op
+    children:
+      rexglows.color.black: true
+      rexglows.color.dark_blue: true
+      rexglows.color.dark_green: true
+      rexglows.color.dark_aqua: true
+      rexglows.color.dark_red: true
+      rexglows.color.dark_purple: true
+      rexglows.color.gold: true
+      rexglows.color.gray: true
+      rexglows.color.dark_gray: true
+      rexglows.color.blue: true
+      rexglows.color.green: true
+      rexglows.color.aqua: true
+      rexglows.color.red: true
+      rexglows.color.light_purple: true
+      rexglows.color.yellow: true
+      rexglows.color.white: true
+  rexglows.rainbow:
+    description: The rainbow glow
+    default: op
+  rexglows.admin:
+    description: Set another player's glow with /glow set
+    default: op
+  rexglows.reload:
+    description: Reload RexGlows
+    default: op
