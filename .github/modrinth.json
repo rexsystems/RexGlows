@@ -1,0 +1,10 @@
+{
+  "title": "RexGlows",
+  "slug": "rexglows",
+  "summary": "Colored player glow for Paper, Purpur and Folia. Pick a color in a menu or with /glow. Works together with TAB prefixes and sorting.",
+  "categories": [
+    "decoration",
+    "social"
+  ],
+  "min_game_version": "1.21"
+}
