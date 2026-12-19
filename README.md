@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/icon.png" alt="RexGlows logo" width="128">
+</p>
+
 # RexGlows
 
 Colored player glow for Paper, Purpur, and Folia. Players pick a color in a menu or with `/glow`, and the color works together with TAB, so TAB keeps its prefixes and sorting while the glow shows in the right color.
