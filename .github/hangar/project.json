@@ -1,0 +1,26 @@
+{
+  "name": "RexGlows",
+  "repo": "rexsystems/RexGlows",
+  "description": "Colored player glow with TAB integration",
+  "category": "misc",
+  "keywords": [
+    "glow",
+    "cosmetic",
+    "tab",
+    "colors"
+  ],
+  "tags": [
+    "SUPPORTS_FOLIA"
+  ],
+  "files": [
+    {
+      "glob": "target/*.jar",
+      "platforms": [
+        "PAPER"
+      ]
+    }
+  ],
+  "min_versions": {
+    "PAPER": "1.21"
+  }
+}
